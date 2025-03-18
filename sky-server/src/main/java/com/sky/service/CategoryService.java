@@ -7,7 +7,7 @@ import com.sky.result.PageResult;
 public interface CategoryService {
     PageResult pageQuery(CategoryPageQueryDTO categoryPageQueryDTO);
 
-    void save(CategoryDTO categoryDTO);
+    void insert(CategoryDTO categoryDTO);
 
     void startOrStop(Integer status, Long id);
 

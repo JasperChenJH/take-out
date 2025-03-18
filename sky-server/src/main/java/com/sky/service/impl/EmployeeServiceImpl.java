@@ -2,6 +2,7 @@ package com.sky.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.annotation.AutoFill;
 import com.sky.constant.MessageConstant;
 import com.sky.constant.PasswordConstant;
 import com.sky.constant.StatusConstant;
@@ -10,6 +11,7 @@ import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.dto.EmployeePageQueryDTO;
 import com.sky.entity.Employee;
+import com.sky.enumeration.OperationType;
 import com.sky.exception.AccountLockedException;
 import com.sky.exception.AccountNotFoundException;
 import com.sky.exception.PasswordErrorException;
@@ -70,8 +72,9 @@ public class EmployeeServiceImpl implements EmployeeService {
      * 新增员工方法
      * @param employeeDTO
      */
+    @AutoFill(value = OperationType.INSERT)
     @Override
-    public void save(EmployeeDTO employeeDTO) {
+    public void insert(EmployeeDTO employeeDTO) {
         System.out.println("当前线程id"+Thread.currentThread().getId());
         Employee employee = new Employee();
         //将DTO中的属性拷贝到实体类中  进行封装,对应属性名必须一致
@@ -140,7 +143,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         employee.setPassword("**********");
         return employee;
     }
-
+    @AutoFill(value = OperationType.UPDATE)
     @Override
     public void update(EmployeeDTO employeeDTO) {
         Employee employee = new Employee();
