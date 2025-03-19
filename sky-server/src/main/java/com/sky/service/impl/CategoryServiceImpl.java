@@ -82,5 +82,11 @@ public class CategoryServiceImpl implements CategoryService {
         categoryMapper.delete(id);
     }
 
+    @Override
+    public List<Category> getByType(Integer type) {
+        List<Category> categoryList = categoryMapper.getByType(type);
+        return categoryList;
+    }
+
 
 }

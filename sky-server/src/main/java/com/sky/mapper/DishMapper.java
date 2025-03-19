@@ -1,5 +1,6 @@
 package com.sky.mapper;
 
+import com.sky.entity.Dish;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -9,4 +10,5 @@ public interface DishMapper {
     public int count(Long id);
 
 
+    void insert(Dish dish);
 }
