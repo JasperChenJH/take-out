@@ -11,3 +11,8 @@ sky:
     access-key-id: LTAI5t6EXQFAgx34ynKScfKi
     access-key-secret: 2Jq3S2wLIyMVWKPKFw75eWduPGrDZn
     bucket-name: sky-chenjh
+  redis:
+    host: localhost
+    port: 6379
+    password: 258013CH
+    database: 10
