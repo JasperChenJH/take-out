@@ -25,6 +25,6 @@ public interface CategoryMapper {
     void insert(Category category);
     @Delete("delete from category where id=#{id}")
     void delete(Long id);
-    @Select("select * from category where type = #{type}")
+
     List<Category> getByType(Integer type);
 }

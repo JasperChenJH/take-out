@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/user/shop")
 @Slf4j
 @Api(tags = "店铺相关接口")
-public class shopConroller {
+public class ShopConroller {
     private static final String KEY = "SHOP_STATUS";
     @Autowired
     RedisTemplate redisTemplate;

@@ -8,6 +8,8 @@ import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.util.List;
+
 @Mapper
 public interface DishMapper {
     @Select("select count(*) from dish where category_id = #{id}")
@@ -23,4 +25,6 @@ public interface DishMapper {
     void deleteById(Long id);
 
     void update(Dish dish);
+
+    List<DishVO> getByCategoryId(Integer categoryId);
 }

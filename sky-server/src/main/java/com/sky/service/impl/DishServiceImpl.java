@@ -25,6 +25,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -150,5 +151,15 @@ public class DishServiceImpl implements DishService {
             dishFlavorMapper.insertBatch(flavors);
         }
 
+    }
+    @Transactional
+    @Override
+    public List<DishVO> getByCategoryId(Integer categoryId) {
+        List<DishVO> dishVOList = dishMapper.getByCategoryId(categoryId);
+        for (DishVO dishVO : dishVOList) {
+            List<DishFlavor> dishFlavors = dishFlavorMapper.getByDishId(dishVO.getId());
+            dishVO.setFlavors(dishFlavors);
+        }
+        return dishVOList;
     }
 }

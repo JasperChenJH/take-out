@@ -37,4 +37,12 @@
         </where>
         order by price
     </select>
+    <select id="getByCategoryId" resultType="com.sky.vo.DishVO">
+        select d.*,c.name from dish d join category c on d.category_id = c.id
+        <where>
+            <if test="category_id!=null">
+                category_id = #{categoryId}
+            </if>
+        </where>
+    </select>
 </mapper>
