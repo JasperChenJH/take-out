@@ -1,6 +1,7 @@
 package com.sky.controller.user;
 
 import com.sky.entity.Setmeal;
+import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.SetMealService;
 import com.sky.vo.DishItemVO;
@@ -8,10 +9,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -36,9 +34,11 @@ public class SetMealController {
      * @return
      */
     @GetMapping("/dish/{id}")
-   public Result<List<DishItemVO>> getBySetMealId(@PathVariable Long id){
+    @ApiOperation("根据套餐id查询包含的菜品")
+   public Result<List<DishItemVO>>getBySetMealId(@PathVariable Long id){
         log.info("根据套餐id查询包含的菜品{}",id);
         List<DishItemVO> dishItemVOList = setMealService.getBySetMealIdForDish(id);
         return Result.success(dishItemVOList);
    }
+
 }

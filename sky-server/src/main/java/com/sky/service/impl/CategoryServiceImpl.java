@@ -38,7 +38,6 @@ public class CategoryServiceImpl implements CategoryService {
         return new PageResult(page.getTotal(),records);
     }
 
-   @AutoFill(value = OperationType.INSERT)
     @Override
     public void insert(CategoryDTO categoryDTO) {
         Category category = new Category();

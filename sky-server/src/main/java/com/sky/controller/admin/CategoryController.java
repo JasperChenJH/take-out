@@ -40,7 +40,7 @@ public class CategoryController {
      * @param categoryDTO
      * @return
      */
-    @ApiOperation(value = "新增菜品或种类")
+    @ApiOperation(value = "新增分类")
     @PostMapping
     public Result save(@RequestBody CategoryDTO categoryDTO){
         categoryService.insert(categoryDTO);
