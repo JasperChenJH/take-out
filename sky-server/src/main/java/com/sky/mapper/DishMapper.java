@@ -27,4 +27,6 @@ public interface DishMapper {
     void update(Dish dish);
 
     List<DishVO> getByCategoryId(Integer categoryId);
+
+    List<DishVO> getByCategoryIdForUser(Integer categoryId);
 }

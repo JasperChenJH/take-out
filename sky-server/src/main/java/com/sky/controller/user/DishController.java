@@ -25,7 +25,7 @@ public class DishController {
     @ApiOperation(value = "根据分类id查询菜品")
     public Result<List<DishVO>> getByCategoryId(Integer categoryId){
         log.info("根据分类id查询菜品");
-        List<DishVO> dishes =  dishService.getByCategoryId(categoryId);
+        List<DishVO> dishes =  dishService.getByCategoryIdForUser(categoryId);
         return Result.success(dishes);
     }
 

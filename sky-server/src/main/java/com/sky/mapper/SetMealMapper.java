@@ -14,7 +14,7 @@ import java.util.List;
 public interface SetMealMapper {
     @Select("select count(*) from setmeal where category_id = #{id};")
     int count(Long id);
-    @Select("select * from setmeal where category_id = #{categoryId}")
+    @Select("select * from setmeal where category_id = #{categoryId} and status = 1")
     List<Setmeal> getByCategoryId(Integer categoryId);
     @Select("select s.copies,d.* from setmeal_dish s left join dish d on s.dish_id = d.id where s.setmeal_id = #{id}")
     List<DishItemVO> getBySetMealIdForDish(Long id);

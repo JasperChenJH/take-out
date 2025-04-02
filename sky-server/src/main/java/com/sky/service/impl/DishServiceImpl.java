@@ -19,6 +19,7 @@ import com.sky.vo.DishVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,6 +31,8 @@ import java.util.function.Consumer;
 @Service
 @Slf4j
 public class DishServiceImpl implements DishService {
+    @Autowired
+    RedisTemplate redisTemplate = new RedisTemplate<>();
     @Autowired
     DishMapper dishMapper;
     @Autowired
@@ -153,11 +156,33 @@ public class DishServiceImpl implements DishService {
     @Transactional
     @Override
     public List<DishVO> getByCategoryId(Integer categoryId) {
-        List<DishVO> dishVOList = dishMapper.getByCategoryId(categoryId);
-        for (DishVO dishVO : dishVOList) {
-            List<DishFlavor> dishFlavors = dishFlavorMapper.getByDishId(dishVO.getId());
-            dishVO.setFlavors(dishFlavors);
+        // 构造redis key 规则: dish_id
+        String key = "dish_" + categoryId;
+        // 先从redis中获取缓存数据 , 看是否有缓存数据
+        List<DishVO> list = (List<DishVO>) redisTemplate.opsForValue().get(key);
+        if(list!=null&& !list.isEmpty()){
+            return list;
         }
+        // 如果没有缓存数据, 查询数据库
+        List<DishVO> dishVOList = dishMapper.getByCategoryId(categoryId);
+        // 将查询到的数据缓存到redis中
+        redisTemplate.opsForValue().set(key,dishVOList);
+        return dishVOList;
+    }
+    @Transactional
+    @Override
+    public List<DishVO> getByCategoryIdForUser(Integer categoryId) {
+        // 构造redis key 规则: dish_id
+        String key = "dish_" + categoryId;
+        // 先从redis中获取缓存数据 , 看是否有缓存数据
+        List<DishVO> list = (List<DishVO>) redisTemplate.opsForValue().get(key);
+        if(list!=null&& !list.isEmpty()){
+            return list;
+        }
+        // 如果没有缓存数据, 查询数据库
+        List<DishVO> dishVOList = dishMapper.getByCategoryIdForUser(categoryId);
+        // 将查询到的数据缓存到redis中
+        redisTemplate.opsForValue().set(key,dishVOList);
         return dishVOList;
     }
 }

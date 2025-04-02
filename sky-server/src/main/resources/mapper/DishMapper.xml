@@ -40,9 +40,20 @@
     <select id="getByCategoryId" resultType="com.sky.vo.DishVO">
         select d.*,c.name from dish d join category c on d.category_id = c.id
         <where>
-            <if test="category_id!=null">
+            <if test="categoryId!=null">
                 category_id = #{categoryId}
             </if>
+        </where>
+    </select>
+    <select id="getByCategoryIdForUser" resultType="com.sky.vo.DishVO">
+        select d.*, c.name as categoryName
+        from dish d
+        join category c on d.category_id = c.id
+        <where>
+            <if test="categoryId != null">
+                d.category_id = #{categoryId}
+            </if>
+            and d.status = 1
         </where>
     </select>
 </mapper>
