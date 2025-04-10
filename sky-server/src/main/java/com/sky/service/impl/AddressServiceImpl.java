@@ -1,0 +1,65 @@
+package com.sky.service.impl;
+
+import com.sky.context.BaseContext;
+import com.sky.entity.AddressBook;
+import com.sky.mapper.AddressMapper;
+import com.sky.result.Result;
+import com.sky.service.AddressService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class AddressServiceImpl implements AddressService {
+    @Autowired
+    private AddressMapper addressMapper;
+    @Override
+    public void add(AddressBook addressBook) {
+        Long userId = BaseContext.getCurrentId();
+        addressBook.setIsDefault(0);
+        addressBook.setUserId(userId);
+        addressMapper.add(addressBook);
+    }
+
+    @Override
+    public List<AddressBook> list() {
+        Long userId = BaseContext.getCurrentId();
+        List<AddressBook> list = addressMapper.getByUserId(userId);
+        return list;
+    }
+
+    @Override
+    public AddressBook getById(Long id) {
+        AddressBook addressBook = addressMapper.getById(id);
+        return addressBook;
+    }
+
+    @Override
+    public void update(AddressBook addressBook) {
+        addressMapper.update(addressBook);
+    }
+
+    @Override
+    public void delete(Long id) {
+        addressMapper.delete(id);
+    }
+
+    @Override
+    public AddressBook getDefault() {
+        Long userId = BaseContext.getCurrentId();
+        AddressBook addressBook = addressMapper.getDefault(userId);
+        return addressBook;
+    }
+
+    @Override
+    public void setDefault(AddressBook addressBook) {
+        //1.先将所有地址设置为非默认地址
+        addressBook.setIsDefault(0);
+        addressBook.setUserId(BaseContext.getCurrentId());
+        addressMapper.updateIsDefaultByUserId(addressBook);
+        //2.将当前地址设置为默认地址
+        addressBook.setIsDefault(1);
+        addressMapper.update(addressBook);
+    }
+}
