@@ -181,6 +181,9 @@ public class DishServiceImpl implements DishService {
         }
         // 如果没有缓存数据, 查询数据库
         List<DishVO> dishVOList = dishMapper.getByCategoryIdForUser(categoryId);
+        for (DishVO dishVO : dishVOList){
+            dishVO.setFlavors(dishFlavorMapper.getByDishId(dishVO.getId()));
+        }
         // 将查询到的数据缓存到redis中
         redisTemplate.opsForValue().set(key,dishVOList);
         return dishVOList;

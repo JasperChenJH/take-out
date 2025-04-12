@@ -1,9 +1,11 @@
 package com.sky.service.impl;
 
+import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
 import com.sky.entity.Dish;
 import com.sky.entity.Setmeal;
 import com.sky.entity.ShoppingCart;
+import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.DishMapper;
 import com.sky.mapper.SetMealMapper;
 import com.sky.mapper.ShoppingCartMapper;
@@ -32,7 +34,7 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         ShoppingCart shoppingCart = new ShoppingCart();
         BeanUtils.copyProperties(shoppingCartDTO,shoppingCart);
         Long userId = BaseContext.getCurrentId();
-        shoppingCart.setId(userId);
+        shoppingCart.setUserId(userId);
         // 根据user_id 和 dish_id 或者 setmeal_id 查询 并且对于菜品来说口味不同对应两条不同的记录
         List<ShoppingCart> shoppingCarts = shoppingCartMapper.list(shoppingCart);
         // 如果在，则数量加一
@@ -74,5 +76,24 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
     public void clean() {
         Long userId = BaseContext.getCurrentId();
         shoppingCartMapper.deleteByUserId(userId);
+    }
+
+    @Override
+    public void sub(ShoppingCartDTO shoppingCartDTO) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+        BeanUtils.copyProperties(shoppingCartDTO,shoppingCart);
+        List<ShoppingCart> list = shoppingCartMapper.list(shoppingCart);
+        if (!list.isEmpty()){
+            ShoppingCart cart = list.get(0);
+            Integer number = cart.getNumber()-1;
+            if(number==0){
+                shoppingCartMapper.deleteById(cart.getId());
+            }else {
+                cart.setNumber(number);
+                shoppingCartMapper.updateNumberById(cart);
+            }
+        }else{
+            throw new DeletionNotAllowedException(MessageConstant.SHOPPING_CART_IS_NULL);
+        }
     }
 }
